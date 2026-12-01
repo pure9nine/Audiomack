@@ -37,7 +37,7 @@
   --screen-h: 812px;
   --gutter: 8px;
   --section-gap: 40px;
-  --dock-h: 89px; /* tab bar */
+  --dock-h: 199px; /* ad 66 + player 54 + tab bar 79 */
 }
 
 *,
@@ -129,18 +129,15 @@ h3 {
   animation: loader-out var(--loader-fade) ease var(--loader-reveal-at) forwards;
 }
 
-/* Dark "AUDIOMACK" type texture (top_blur ALT-color-inverse-loader) pinned to
-   the top of the loader. */
+/* Full-frame loader background (Figma 44817:11859, ALT-color-inverse-loader):
+   black with the dark "AUDIOMACK" type texture at the top and bottom. */
 .loader__art {
   position: absolute;
   left: 0;
-  width: 375px;
-  height: 233px;
-  pointer-events: none;
-}
-
-.loader__art--top {
   top: 0;
+  width: 375px;
+  height: 812px;
+  pointer-events: none;
 }
 
 /* Spinner (Figma "loading", 44831:34501): 24×24 ring — r 11, 2px #ffa200
@@ -463,23 +460,18 @@ h3 {
   top: 1px;
 }
 
-.titlebar__gift {
-  left: 213.1px;
-  top: 3px;
-}
-
 .titlebar__upload {
-  left: 254px;
+  left: 182px;
   top: 5px;
 }
 
 .titlebar__bell {
-  left: 293px;
+  left: 221px;
   top: 5px;
 }
 
 .titlebar__badge {
-  left: 301.5px;
+  left: 229.5px;
   top: 0.26px;
   min-width: 19px;
   height: 14px;
@@ -494,9 +486,48 @@ h3 {
 }
 
 .titlebar__settings {
-  left: 333px;
+  left: 261px;
   top: 5px;
 }
+
+/* Coin balance (Figma 42109:6313): 27px pill, mirrored coin + count. */
+.coin-pill {
+  left: 295px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 27px;
+  padding: 8px 10px;
+  border-radius: 44px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.coin {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transform: scaleX(-1);
+}
+
+.coin img {
+  position: absolute;
+  display: block;
+}
+
+.coin__1 { left: 0.07%; top: 0%; width: 51.28%; height: 100%; }
+.coin__2 { left: 0; top: 0; width: 100%; height: 100%; }
+.coin__3 { left: 10%; top: 10%; width: 80%; height: 80%; }
+.coin__4 { left: 13.75%; top: 13.75%; width: 72.5%; height: 72.5%; }
+.coin__5 { left: 26.9%; top: 26.25%; width: 47.45%; height: 45.26%; }
+.coin__6 { left: 59.03%; top: 40.33%; width: 15.32%; height: 3.44%; }
+.coin__7 { left: 35.45%; top: 54.4%; width: 3.6%; height: 17.1%; }
+.coin__8 { left: 26.9%; top: 26.25%; width: 25.18%; height: 19.68%; }
 
 /* ------------------------------------------------------------------ upsell */
 
@@ -590,8 +621,8 @@ h3 {
   position: relative;
   display: flex;
   align-items: center;
-  width: 351px;
-  height: 20px;
+  width: 360px;
+  height: 23px;
   margin-bottom: 16px;
 }
 
@@ -600,29 +631,27 @@ h3 {
 }
 
 .module-head--loose {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .module-head__title {
-  padding-top: 1px;
-  font-size: 16px;
-  font-weight: 800;
+  font-size: 19px;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.5px;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .module-head .pill-link {
   position: absolute;
-  left: 136px;
-  top: -2px;
+  left: 149px;
+  top: -1px;
 }
 
 .module-head__more {
   position: absolute;
-  left: 328.86px;
-  top: calc(50% + 1px);
+  left: 339.86px;
+  top: 50%;
   display: grid;
   place-items: center;
   width: 14.142px;
@@ -634,9 +663,6 @@ h3 {
   top: 50%;
 }
 
-.module-head__more img {
-  transform: rotate(-45deg);
-}
 
 /* Square artwork with the hairline border the design lays over every cover. */
 .art {
@@ -667,6 +693,52 @@ h3 {
   height: 64px;
 }
 
+.art--120 {
+  width: 120px;
+  height: 120px;
+}
+
+/* "Now playing" overlay on a cover (Figma `on` state). */
+.art > img.art__on {
+  position: absolute;
+  inset: 0;
+  width: 64px;
+  height: 64px;
+}
+
+/* "Back to your favorites" row: 120px covers, 12px apart. */
+.favs {
+  gap: 12px;
+  margin: 0 calc(var(--gutter) * -1);
+  padding-top: 0;
+  padding-bottom: 0;
+  list-style: none;
+}
+
+.fav {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 120px;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.fav__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7px;
+  min-width: 0;
+}
+
+.fav__copy p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* ------------------------------------------------------- carousel ("for you") */
 
 .carousel {
@@ -691,16 +763,15 @@ h3 {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 6px 4px 0;
+  padding: 0 6px 0 0;
 }
 
 .foryou__title {
   flex: 1;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -0.5px;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -1312,8 +1383,15 @@ h3 {
   position: absolute;
   inset: auto 0 0;
   z-index: 10;
+  display: flex;
+  flex-direction: column;
   height: var(--dock-h);
   pointer-events: none;
+  /* One blur for the whole stack (ad + player + tab bar). Giving each strip
+     its own backdrop-filter made them blur separately while scrolling. */
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
 }
 
 .dock > * {
@@ -1323,12 +1401,10 @@ h3 {
 .tabbar {
   position: relative;
   display: flex;
-  height: 89px;
-  background: rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: blur(40px);
-  backdrop-filter: blur(40px);
+  flex: none;
+  height: 79px;
   box-shadow: inset 0 1px 0 var(--line);
-  padding-top: 1px;
+  padding-top: 4px; /* Figma: tabs start 4px (5.06%) below the top edge */
 }
 
 .tab {
@@ -1359,6 +1435,15 @@ h3 {
   top: 34px;
   text-align: center;
   white-space: nowrap;
+}
+
+/* Figma label boxes for these two are 0.5px off the tab centre. */
+.tab--charts .tab__label {
+  left: 1px;
+}
+
+.tab--library .tab__label {
+  right: 1px;
 }
 
 .tab--discover .tab__icon {
@@ -1415,4 +1500,167 @@ h3 {
   border-radius: 100px;
   background: #fff;
   transform: translateX(-50%);
+}
+
+/* ------------------------------------------------------------------ marquee */
+
+/* Figma 46244:8860 — three 120×160 promo cards, 12px apart, 8px under the
+   title bar. The third card bleeds off the edge so the row reads as scrollable. */
+.marquee {
+  gap: 12px;
+  margin-top: 8px;
+  margin-bottom: 32px;
+}
+
+.marquee__card {
+  position: relative;
+  flex: none;
+  width: 120px;
+  height: 160px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.marquee__card img,
+.marquee__card video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.marquee__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(26, 26, 26, 0) 48.125%, rgba(26, 26, 26, 0.85));
+}
+
+.marquee__text {
+  position: absolute;
+  z-index: 1;
+  left: 8px;
+  top: 110px;
+  width: 104px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  color: #fff;
+  word-break: break-word;
+}
+
+/* "Find Something New" now sits straight on the page: no card, no carousel. */
+.foryou--flat {
+  width: 359px;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* ------------------------------------------------------- ad + mini player */
+
+/* Figma 46230:10155 — 66px strip holding a centred 320×50 banner. */
+.ad {
+  flex: none;
+  height: 66px;
+  padding-top: 8px;
+}
+
+.ad__banner {
+  position: relative;
+  display: block;
+  width: 320px;
+  height: 50px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.ad__banner img {
+  position: absolute;
+  left: 0.86px;
+  top: -50.76px;
+  width: 319.14px;
+  height: 145.46px;
+  object-fit: cover;
+}
+
+/* Figma 46230:10154 — 54px bar: 1px track with a 105px orange progress. */
+.player {
+  position: relative;
+  flex: none;
+  height: 54px;
+  box-shadow: inset 0 1px 0 var(--line);
+  color: #fff;
+}
+
+.player > * {
+  position: absolute;
+}
+
+.player__progress {
+  left: 0;
+  top: 0;
+}
+
+.player__art {
+  left: 8px;
+  top: 10px;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #262626;
+}
+
+.player__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player__title,
+.player__sub {
+  left: 52px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: -0.5px;
+}
+
+.player__title {
+  top: 11px;
+  width: 174px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.25px;
+}
+
+.player__sub {
+  top: 28px;
+  width: 215px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 15px;
+  color: var(--muted);
+}
+
+.player__song {
+  font-weight: 600;
+  color: #fff;
+}
+
+.player__pause {
+  left: 306px;
+  top: 10px;
+  width: 34px;
+  height: 34px;
+}
+
+.player__more {
+  left: 355px;
+  top: 20px;
 }

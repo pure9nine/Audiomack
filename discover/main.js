@@ -1,6 +1,5 @@
 // Audiomack — Discover (mobile) interactions.
-// Header backdrop on scroll, genre pills, carousel dots, follow toggles,
-// dismissible upsell and tab bar.
+// Header backdrop on scroll, follow toggles, dismissible banners and tab bar.
 
 (() => {
   const scroll = document.getElementById("scroll");
@@ -23,21 +22,35 @@
     });
   });
 
-  // Carousel dots follow the scroll position, and jump to a card on click.
-  const carousel = document.getElementById("carousel");
-  const dots = [...document.querySelectorAll("#carousel-dots button")];
-  const cards = [...carousel.querySelectorAll(".foryou")];
-  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  // Marquee clips loop silently; hold them still for reduced-motion users.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) {
+    document.querySelectorAll(".marquee video").forEach((v) => {
+      v.removeAttribute("autoplay");
+      v.pause();
+    });
+  }
 
-  const syncDots = () => {
-    const max = carousel.scrollWidth - carousel.clientWidth;
-    const index = carousel.scrollLeft >= max - 2 ? cards.length - 1 : Math.round(carousel.scrollLeft / step());
-    dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
-  };
-  carousel.addEventListener("scroll", syncDots, { passive: true });
-  dots.forEach((dot, i) => {
-    dot.addEventListener("click", () => carousel.scrollTo({ left: i * step(), behavior: "smooth" }));
-  });
+  // Clips with data-start-delay (ms) wait that long after the loader has faded
+  // out, i.e. once the marquee is actually on screen, before they start.
+  const delayed = [...document.querySelectorAll(".marquee video[data-start-delay]")];
+  if (delayed.length && !reduceMotion) {
+    const loader = document.querySelector(".loader");
+    let started = false;
+    const startDelayed = () => {
+      if (started) return;
+      started = true;
+      delayed.forEach((v) => setTimeout(() => v.play().catch(() => {}), Number(v.dataset.startDelay) || 0));
+    };
+    if (loader) {
+      loader.addEventListener("animationend", (e) => {
+        if (e.target === loader && e.animationName === "loader-out") startDelayed();
+      });
+      setTimeout(startDelayed, 6000); // safety net if the event never fires
+    } else {
+      startDelayed();
+    }
+  }
 
   // Follow buttons.
   document.querySelectorAll(".follow").forEach((btn) => {
