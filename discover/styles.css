@@ -622,7 +622,7 @@ h3 {
   display: flex;
   align-items: center;
   width: 360px;
-  height: 23px;
+  height: 22px;
   margin-bottom: 16px;
 }
 
@@ -635,7 +635,7 @@ h3 {
 }
 
 .module-head__title {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.5px;
@@ -768,7 +768,7 @@ h3 {
 
 .foryou__title {
   flex: 1;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.5px;
@@ -1508,7 +1508,7 @@ h3 {
    title bar. The third card bleeds off the edge so the row reads as scrollable. */
 .marquee {
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 4px;
   margin-bottom: 32px;
 }
 
