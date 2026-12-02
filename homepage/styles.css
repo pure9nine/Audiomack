@@ -1580,6 +1580,9 @@ a {
   border-radius: 16px;
 }
 
+.fa-card:nth-child(-n + 2) { aspect-ratio: 564 / 738; }
+.fa-card:nth-child(-n + 2) .fa-card__inner { height: 738px; }
+
 .fa-card__inner {
   position: absolute;
   top: 0;
@@ -1680,9 +1683,108 @@ a {
   border-radius: 11.8px;
 }
 .fa-card .art .post-fade {
-  background: linear-gradient(175.92deg, rgba(24, 24, 24, 0) 4.2634%, #181818 87.922%);
+  background: linear-gradient(177.618deg, rgba(24, 24, 24, 0) 4.2634%, #181818 87.922%);
 }
 
+
+/* a card that is shown already-played on load: skip every entrance transition */
+.fa-card.instant .p,
+.fa-card.instant .copy h3,
+.fa-card.instant .copy p,
+.fa-card.instant .p * { transition: none !important; }
+
+/* ---- updated design: photo discs, country pills, rotated cover tiles, CTA ---- */
+.fa-card .art--intro .disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: #181818;
+}
+.fa-card .disc img { position: absolute; max-width: none; object-fit: cover; }
+.fa-card .disc img.base { inset: 0; width: 100%; height: 100%; }
+
+.fa-card .pill {
+  position: absolute;
+  opacity: 0;
+  transform: scale(.5);
+  transition: opacity .18s ease, transform .22s cubic-bezier(.4, 0, 1, 1);
+  will-change: transform, opacity;
+  display: flex;
+  align-items: center;
+  gap: 7.833px;
+  padding: 12.205px;
+  border-radius: 73.229px;
+  font-size: 17.087px;
+  font-weight: 700;
+  line-height: 17.087px;
+  letter-spacing: -0.6102px;
+  white-space: nowrap;
+}
+.fa-card .pill.show {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity .25s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+.fa-card:not(.in) .pill { transition: none; opacity: 0; transform: scale(.5); }
+.fa-card .pill img { width: 36.555px; height: 20.889px; object-fit: cover; }
+
+.fa-card .up-wrap { position: relative; width: 100%; height: 100%; }
+.fa-card .up-wrap img.sq { position: absolute; max-width: none; object-fit: cover; }
+
+.fa-cta { display: flex; justify-content: center; margin-top: 40px; }
+.fa-cta .btn { width: 209px; }
+
+.bullets--mixed li { font-weight: 400; color: #cacaca; }
+.bullets--mixed li b { color: #fff; font-weight: 700; }
+
+.fa-actions { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.creator-badge {
+  position: relative;
+  display: block;
+  width: 180px;
+  height: 54px;
+  color: #fff;
+  white-space: nowrap;
+}
+.creator-badge > * { position: absolute; }
+.creator-badge__frame { left: 0; top: 0; width: 180px; height: 54px; }
+.creator-badge__icon { left: 25px; top: 16px; width: 29.953px; height: 23px; }
+.creator-badge__eyebrow { left: 64px; top: 12px; font-size: 10px; font-weight: 600; line-height: 13px; }
+.creator-badge__label { left: 63px; top: 26px; font-size: 16px; font-weight: 700; line-height: 13px; letter-spacing: -0.5px; }
+
+/* Drop-music card: Alltime Plays tile, exact from Figma (2.936px stroke inside 23.487px) */
+.fa-card:nth-child(4) .fa-stat.big {
+  gap: 5.872px;
+  padding: 20.55px 0 20.55px 20.55px;
+  border-width: 2.936px;
+  border-radius: 11.744px;
+  background: #0d0d0d;
+}
+.fa-card:nth-child(4) .fa-stat.big .label { padding-right: 17.615px; font-size: 19.083px; letter-spacing: -0.734px; }
+.fa-card:nth-child(4) .fa-stat.big .value { font-size: 33.763px; letter-spacing: -1.4679px; }
+
+/* Connect card: the message screen is one screenshot clipped to a 16px card */
+.fa-card .post-shot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  background: #0d0d0d;
+}
+.fa-card .post-shot img {
+  position: absolute;
+  left: 0;
+  top: -53.5px;
+  width: 100%;
+  height: 926px;
+  max-width: none;
+}
 
 /* the list on the app section is a single bold line per item */
 .bullets--plain {

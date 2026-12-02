@@ -21,6 +21,18 @@
   window.addEventListener("resize", fit);
   fit();
 
+  /* ---- first row is fully loaded on arrival (no entrance), replays after it has left view ---- */
+  var pre = cards.slice(0, 2);
+  pre.forEach(function (card) {
+    card._pre = true;
+    card.classList.add("instant", "in");
+  });
+  window.requestAnimationFrame(function () {
+    window.requestAnimationFrame(function () {
+      pre.forEach(function (card) { card.classList.remove("instant"); });
+    });
+  });
+
   /* ---- entrance replay ---- */
   if (reduce || !("IntersectionObserver" in window)) {
     cards.forEach(function (card) { card.classList.add("in"); });
@@ -45,8 +57,11 @@
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.intersectionRatio >= 0.35) reveal(entry.target);
-          else if (entry.intersectionRatio === 0) {
+          var c = entry.target;
+          if (entry.intersectionRatio > 0) c._seen = true;
+          if (entry.intersectionRatio >= 0.35) {
+            if (!c._pre || !c.classList.contains("in")) reveal(c);
+          } else if (entry.intersectionRatio === 0 && !(c._pre && !c._seen)) {
             window.clearTimeout(entry.target._t);
             entry.target.classList.remove("in");
           }
@@ -69,9 +84,10 @@
     var ct = Math.cos(tilt), st = Math.sin(tilt), cp = Math.cos(pitch), sp = Math.sin(pitch);
     var REV_SECONDS = 26;
 
-    canvas.width = W * 2;
-    canvas.height = H * 2;
-    ctx.scale(2, 2);
+    var K = 391.67 / W; // drawn at 300x289, shown at the design's 391.67x377
+    canvas.width = Math.round(W * 2 * K);
+    canvas.height = Math.round(H * 2 * K);
+    ctx.scale(2 * K, 2 * K);
 
     function project(lat, lon, spin) {
       var cl = Math.cos(lat), l = lon + spin;
@@ -104,9 +120,9 @@
         line(pts);
       }
       ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(255,255,255,.15)";
+      ctx.strokeStyle = "rgba(255,255,255,.22)";
       ctx.stroke(back);
-      ctx.strokeStyle = "rgba(255,255,255,.4)";
+      ctx.strokeStyle = "rgba(255,255,255,.55)";
       ctx.stroke(front);
       ctx.beginPath();
       ctx.arc(CX, CY, R, 0, Math.PI * 2);
@@ -122,10 +138,30 @@
       ctx.fillRect(0, 0, W, H);
     }
 
+    /* Country pills pop in one at a time, stay, then leave again (same loop as the
+       creator-onboarding "Get discovered" screen): each is on for WINDOW of a PERIOD,
+       the four start evenly one after another, so 2-3 are showing at a time. */
+    var pills = Array.prototype.slice.call(card.querySelectorAll(".pill"));
+    var PERIOD = 4.2, WINDOW = 0.6, START_DELAY = 0.6, t0 = null;
+    function updatePills(now) {
+      if (!card.classList.contains("in")) {
+        if (t0 !== null) { pills.forEach(function (p) { p.classList.remove("show"); }); t0 = null; }
+        return;
+      }
+      if (t0 === null) t0 = now;
+      var t = (now - t0) / 1000 - START_DELAY;
+      pills.forEach(function (p, i) {
+        var offset = i / pills.length, on = false;
+        if (t / PERIOD >= offset) on = ((((t / PERIOD - offset) % 1) + 1) % 1) < WINDOW;
+        if (on !== p.classList.contains("show")) p.classList.toggle("show", on);
+      });
+    }
+
     draw(0.4);
-    if (reduce) return;
+    if (reduce) { pills.forEach(function (p) { p.classList.add("show"); }); return; }
     (function tick(now) {
       if (card.classList.contains("in")) draw((now / 1000) * (2 * Math.PI / REV_SECONDS));
+      updatePills(now);
       window.requestAnimationFrame(tick);
     })(performance.now());
   })();

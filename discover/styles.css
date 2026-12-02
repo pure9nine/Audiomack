@@ -125,13 +125,12 @@ h3 {
   position: absolute;
   inset: 0;
   z-index: 11; /* over the scroll + dock, under the header */
-  background: #000;
+  background: #0d0d0d;
   animation: loader-out var(--loader-fade) ease var(--loader-reveal-at) forwards;
 }
 
-/* Full-frame loader background (Figma 44817:11859, ALT-color-inverse-loader):
-   black, three soft black gradients, and the same top_blur the Discover screen
-   uses sitting in the top 233px — so the hand-off between the two is seamless. */
+/* Full-frame loader background (Figma 44812:28525): flat #0d0d0d with the
+   top_blur glow in the top 233px (loader variant below). */
 .loader__art {
   position: absolute;
   left: 0;
@@ -139,19 +138,24 @@ h3 {
   width: 375px;
   height: 812px;
   overflow: hidden;
-  background: #000;
+  background: #0d0d0d;
   pointer-events: none;
 }
 
-/* Top-most first: 44817:11864 (y 70), 45948:5834 (y 509), 44817:11860 (y 0). */
-.loader__art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+/* Loader's top_blur (46901:5878): same mesh, but the dark washes differ — no
+   109px / 326px fades, and the 40% fade spans 492px so only its first 233px
+   shows. Top-most first: :5886, :5884, :5883, :5882. */
+.loader__art .top-blur {
+  background: #0d0d0d; /* no #9a8869 fringe at the 233px edge */
+}
+
+.loader__art .top-blur::after {
   background:
-    linear-gradient(to top, #000, rgba(0, 0, 0, 0)) left top 70px / 375px 233px no-repeat,
-    linear-gradient(to bottom, #000, rgba(0, 0, 0, 0)) left top 509px / 375px 233px no-repeat,
-    linear-gradient(to top, #000, rgba(0, 0, 0, 0.75)) left top / 375px 233px no-repeat;
+    linear-gradient(to right, rgba(13, 13, 13, 0.7), rgba(13, 13, 13, 0.14)),
+    linear-gradient(to bottom, rgba(13, 13, 13, 0), rgba(13, 13, 13, 0.4)) left top / 100% 492px no-repeat,
+    linear-gradient(to top, #0d0d0d, rgba(13, 13, 13, 0)),
+    linear-gradient(to left, rgba(13, 13, 13, 0), rgba(13, 13, 13, 0.6))
+      left top / 279px 100% no-repeat;
 }
 
 /* Spinner (Figma "loading", 44831:34501): 24×24 ring — r 11, 2px #ffa200
@@ -216,11 +220,10 @@ h3 {
   object-fit: cover;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  /* The clip has a baked-in #0d0d0d backdrop (Safari shows it as #0a0a0a).
-     A levels tweak maps 13/255 → 0 and leaves white at white, so that
-     backdrop (in either browser) lands on the loader's #000; the logo only
-     gains ~5% contrast. contrast() then brightness() = (in − 0.051) × 1.054. */
-  filter: contrast(1.1136) brightness(0.9463);
+  /* The clip's backdrop is black (#0a0a0a–#000 depending on the decoder);
+     `lighten` lifts anything darker than the loader's #0d0d0d to #0d0d0d and
+     leaves the logo's brighter pixels alone. */
+  mix-blend-mode: lighten;
   animation: loader-out var(--loader-video-fade) ease var(--loader-hold) forwards;
 }
 
