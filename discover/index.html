@@ -15,7 +15,6 @@
       <div class="scroll" id="scroll">
         <div class="top-blur" aria-hidden="true">
           <div class="top-blur__mesh"><img src="img/top-gradient-mesh.png" alt="" /></div>
-          <img class="top-blur__wordmark" src="img/top-wordmark-outline.svg" width="1184.02" height="159.24" alt="" />
         </div>
 
         <main class="content">
@@ -599,7 +598,11 @@
 
       <!-- ============================================================ loader -->
       <div class="loader" aria-hidden="true">
-        <img class="loader__art" src="img/loader-bg.svg" width="375" height="812" alt="" />
+        <div class="loader__art">
+          <div class="top-blur">
+            <div class="top-blur__mesh"><img src="img/top-gradient-mesh.png" alt="" /></div>
+          </div>
+        </div>
         <video class="loader__video" src="video/loader-glitch.mp4" width="200" height="200"
                autoplay muted playsinline preload="auto"></video>
         <svg class="loader__spinner" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
