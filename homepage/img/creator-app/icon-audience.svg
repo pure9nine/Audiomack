@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 26086943">
+<rect width="56" height="56" rx="28" fill="url(#paint0_linear_0_605)"/>
+<path id="Shape" d="M21.2002 37C21.2002 38.1046 20.3048 39 19.2002 39H19C17.8954 39 17 38.1046 17 37V29C17 27.8954 17.8954 27 19 27H19.2002C20.3048 27 21.2002 27.8954 21.2002 29V37ZM29.4004 37C29.4004 38.1046 28.505 39 27.4004 39H27.2002C26.0956 39 25.2002 38.1046 25.2002 37V17C25.2002 15.8954 26.0956 15 27.2002 15H27.4004C28.505 15 29.4004 15.8954 29.4004 17V37ZM35.6006 22.2002C36.7052 22.2002 37.6006 23.0956 37.6006 24.2002V37C37.6006 38.1046 36.7052 39 35.6006 39H35.4004C34.2958 39 33.4004 38.1046 33.4004 37V24.2002C33.4004 23.0956 34.2958 22.2002 35.4004 22.2002H35.6006Z" fill="black"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_605" x1="56" y1="28" x2="0" y2="28" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ED7308"/>
+<stop offset="1" stop-color="#F9A503"/>
+</linearGradient>
+</defs>
+</svg>

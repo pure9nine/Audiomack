@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 26086943">
+<rect width="56" height="56" rx="28" fill="url(#paint0_linear_0_484)"/>
+<path id="upload" d="M23.2857 25.5944H17L28 15L39 25.5944H32.7143V34.6754H23.2857V25.5944ZM17 41V37.4866H39V41H17Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_484" x1="56" y1="28" x2="0" y2="28" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ED7308"/>
+<stop offset="1" stop-color="#F9A503"/>
+</linearGradient>
+</defs>
+</svg>
