@@ -2492,3 +2492,141 @@ a {
     margin-top: 17px;
   }
 }
+
+/* ======================================================================
+   About page (Figma AM-About 16867:20666)
+   Four text + photo splits, 536x480 photos, copy at 448 in the 536 column.
+   Each block fades up once as it scrolls into view (about.js adds .is-in);
+   the photo leads and the copy follows a beat behind.
+   ====================================================================== */
+.about-actions { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.about-actions .btn--outline { padding-block: 13px; }
+.inner-hero .about-actions { animation: hero-fade 0.7s ease 1.46s both; }
+.inner-hero .about-actions .btn { animation: none; }
+
+.about-block { padding-inline: calc(var(--gutter) + 112px); max-width: 1440px; }
+.about-block .split { gap: 96px; }
+.about-block .split__media,
+.about-block .split__body { flex: 0 0 536px; }
+.about-block .split__body { flex: 1 0 0; }
+.section-copy--about { gap: 0; }
+.section-copy--about h2 { margin-bottom: 8px; }
+.section-copy--about p { margin: 0 0 1.6em; max-width: 448px; }
+.section-copy--about p:last-child { margin-bottom: 0; }
+.section-copy--about a { color: var(--brand); font-weight: 700; }
+.section-copy--about a:hover { text-decoration: underline; }
+
+.about-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 536 / 480;
+  border-radius: 16px;
+  overflow: hidden;
+}
+/* the export is a 9:16 stretch of a landscape photo; the design squeezes it back into the frame, so fill, not cover */
+.about-photo__fill { width: 100%; height: 100%; object-fit: fill; }
+.about-photo__crop { position: absolute; max-width: none; }
+/* the support block is a loose pair of snapshots, not one framed photo */
+.about-photo--collage { overflow: visible; }
+.about-photo__tile { position: absolute; border-radius: 12px; object-fit: cover; max-width: none; }
+.about-photo__tile--a { left: 2.8%; top: 3.33%; width: 55.97%; aspect-ratio: 1; }
+.about-photo__tile--b { left: 43.84%; top: 45.42%; width: 48.88%; aspect-ratio: 262 / 231; object-position: 36% 50%; }
+
+/* scroll fade — primed only when script is present */
+.about-block.is-primed .about-photo,
+.about-block.is-primed .split__body {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about-block.is-primed .split__body { transition-delay: 0.15s; }
+.about-block.is-primed.is-in .about-photo,
+.about-block.is-primed.is-in .split__body { opacity: 1; transform: none; }
+
+@media (max-width: 1023px) {
+  .about-block { padding-inline: var(--gutter); }
+  .about-block .split { gap: 48px; }
+  .about-block .split__media { flex: 1 0 0; }
+}
+@media (max-width: 767px) {
+  .about-block .split { flex-direction: column; align-items: stretch; gap: 32px; }
+  .about-block .split__media,
+  .about-block .split__body { flex: none; width: 100%; }
+  .section-copy--about p { max-width: none; }
+  .about-actions { flex-direction: column; align-items: stretch; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-block.is-primed .about-photo,
+  .about-block.is-primed .split__body { opacity: 1; transform: none; transition: none; }
+}
+.about-hero .inner-hero__title { max-width: 796px; }
+.about-hero .inner-hero__lede { max-width: 594px; }
+
+/* About hero: the outline button's ring carries the brand gradient. Drawn as a
+   masked ::before so the middle stays transparent and the wave lines show through. */
+.about-actions .btn--outline {
+  position: relative;
+  border: 0;
+  padding: 16px 43px;
+  min-width: 215px; /* Figma button width */
+}
+.about-actions .btn--outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: inherit;
+  background-image: var(--brand-gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* ======================================================================
+   About page footer (Figma 16867:20809)
+   The big wordmark is a composite — the Audiomack type, two rounded plates and
+   the 3D mark — sitting flush on a footer that no longer carries its own mark.
+   Everything inside .wordmark__art is placed in % of the 1385x464 frame so it
+   scales as one piece.
+   ====================================================================== */
+.wordmark--mark { padding-inline: 0; }
+.wordmark__art {
+  position: relative;
+  width: 100%;
+  max-width: 1385px;
+  margin-inline: auto;
+  aspect-ratio: 1384.915 / 463.928;
+}
+.wordmark--mark .wordmark__art img { position: absolute; max-width: none; height: auto; }
+.wordmark--mark .wordmark__art .wordmark__type { inset: 0; width: 100%; height: 100%; }
+
+/* each plate is drawn 90° rotated: the box is 238.5 wide x 200.5 tall, the svg
+   inside is the other way round and turned to fit */
+.wordmark__plate {
+  position: absolute;
+  width: 17.222%;  /* 238.504 / 1384.915 */
+  height: 43.217%; /* 200.496 / 463.928 */
+  transform: translate(-50%, -50%);
+}
+.wordmark--mark .wordmark__plate img {
+  left: 50%;
+  top: 50%;
+  width: 84.063%;   /* 200.496 / 238.504 */
+  height: 118.96%;  /* 238.504 / 200.496 */
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.wordmark__plate--back  { left: calc(50% + 0.271%); top: calc(50% + 1.032%); }
+.wordmark__plate--front { left: calc(50% - 0.199%); top: calc(50% - 1.017%); }
+.wordmark--mark .wordmark__art .wordmark__mark {
+  left: calc(50% + 0.036%);
+  top: calc(50% - 0.095%);
+  width: 12.206%;   /* 169.031 / 1384.915 */
+  height: 24.289%;  /* 112.687 / 463.928 */
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+/* the mark lives in the wordmark now; social icons lead the footer, 68px down */
+.footer--about { padding-top: 68px; }
+.footer--about .footer__social { margin-top: 0; }
