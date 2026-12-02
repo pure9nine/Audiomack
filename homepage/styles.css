@@ -2584,7 +2584,7 @@ a {
 }
 
 /* ======================================================================
-   About page footer (Figma 16867:20809)
+   Wordmark + footer v2 (Figma 16867:20809), shared by every page
    The big wordmark is a composite — the Audiomack type, two rounded plates and
    the 3D mark — sitting flush on a footer that no longer carries its own mark.
    Everything inside .wordmark__art is placed in % of the 1385x464 frame so it
@@ -2628,5 +2628,5 @@ a {
 }
 
 /* the mark lives in the wordmark now; social icons lead the footer, 68px down */
-.footer--about { padding-top: 68px; }
-.footer--about .footer__social { margin-top: 0; }
+.footer--v2 { padding-top: 68px; }
+.footer--v2 .footer__social { margin-top: 0; }
