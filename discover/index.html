@@ -44,27 +44,23 @@
           </div>
 
           <!-- ====================================================== marquee -->
-          <!-- Figma 46244:8860 — three 120×160 promo cards, scrolls sideways. -->
+          <!-- Figma 46244:8860 — four 135×180 decks, 12px apart. The promo copy
+               is baked into the artwork now, so only the playlist deck still
+               carries an HTML caption (and the scrim that makes it legible).
+               The last deck bleeds off the edge so the row reads as scrollable. -->
           <section class="marquee hscroll" aria-label="Featured">
             <a class="marquee__card" href="#">
-              <video class="marquee__media" src="video/purenine_httpss.mj.runUpPDKI9XdmE_I_want_to_slightly_animate__ca60e4bc-29ed-423f-aa3d-13ae11b0fb10_0.mp4" poster="img/AM-Marquee_Song_3x4.jpg" autoplay muted loop playsinline preload="auto"></video>
-              <p class="marquee__text">Listen to MASA, the eighth album by YoungBoy N...</p>
+              <img src="img/AM-Marquee_ListenNow_3x4.jpg" alt="Listen now" />
+            </a>
+            <a class="marquee__card marquee__card--captioned" href="#">
+              <img src="img/AM-Marquee_Playlist_3x4.jpg" alt="Verified R&amp;B" />
+              <p class="marquee__text">Tems, 4Batz, Jhené Aiko &amp; more sdsd...</p>
             </a>
             <a class="marquee__card" href="#">
-              <video class="marquee__media" src="video/purenine_httpss.mj.runPFl1MMsfQ9o_I_want_to_slightly_animate__252d5fbd-381b-420f-9343-897aba9bd552_0.mp4" poster="img/AM-Marquee_Playlist_3x4.jpg" data-start-delay="2000" muted loop playsinline preload="auto"></video>
-              <p class="marquee__text">Tems, 4Batz, Partynextdoor &amp; more!</p>
+              <img src="img/AM-Marquee_BestOfWeek_3x4.jpg" alt="Best of the week: hip-hop" />
             </a>
             <a class="marquee__card" href="#">
-              <img src="img/AM-Marquee_YNTH_3x4.jpg" alt="" />
-              <p class="marquee__text">Dina Ayada: Europe's next big star &amp; 1M+ views</p>
-            </a>
-            <a class="marquee__card" href="#">
-              <video class="marquee__media" src="video/purenine_httpss.mj.run8gmqoD_y-uQ_Make_the_ice_cream_in_the_m_3bd8215b-1e99-4599-bf55-ffa28982ec52_1.mp4" poster="img/AM-Marquee_Abstract_3x4.jpg" autoplay muted loop playsinline preload="auto"></video>
-              <p class="marquee__text">A mix of 90's &amp; 2000's alternative rock songs</p>
-            </a>
-            <a class="marquee__card" href="#">
-              <img src="img/AM-Marquee_Misc_3x4.jpg" alt="" />
-              <p class="marquee__text">Audiomack partners with Groove Theory...</p>
+              <img src="img/AM-Marquee_YNTH_3x4.jpg" alt="YNTH: artist you need to hear" />
             </a>
           </section>
 
@@ -555,13 +551,11 @@
       </header>
 
       <!-- ============================================================== dock -->
+      <!-- Figma 47004:50266 — redesigned: the player and the tab bar are now two
+           separate floating pills, 4px apart, sitting on a flat full-bleed ad
+           band pinned to the bottom edge. -->
       <div class="dock">
-        <aside class="ad" aria-label="Advertisement">
-          <a class="ad__banner" href="#"><img src="img/ad-banner.jpg" alt="Boss Everyone" /></a>
-        </aside>
-
         <div class="player" role="region" aria-label="Now playing">
-          <img class="player__progress" src="img/player-progress.svg" width="105" height="2" alt="" />
           <div class="player__art"><img src="img/player-art.jpg" alt="" /></div>
           <p class="player__title">Kevin Holliday</p>
           <p class="player__sub"><span class="player__song">Regrets</span> feat. Roach Girl &amp; Eric Solitude</p>
@@ -592,8 +586,11 @@
             <img class="tab__ring" src="img/avatar-ring.svg" width="25.5" height="25.5" alt="" />
             <span class="tab__label">My Library</span>
           </a>
-          <span class="home-indicator" aria-hidden="true"></span>
         </nav>
+
+        <aside class="ad" aria-label="Advertisement">
+          <a class="ad__banner" href="#"><img src="img/ad-banner.jpg" alt="Boss Everyone" /></a>
+        </aside>
       </div>
 
       <!-- ============================================================ loader -->

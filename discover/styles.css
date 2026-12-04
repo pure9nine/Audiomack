@@ -37,7 +37,7 @@
   --screen-h: 812px;
   --gutter: 8px;
   --section-gap: 40px;
-  --dock-h: 199px; /* ad 66 + player 54 + tab bar 79 */
+  --dock-h: 210px; /* player 54 + 4 + tab bar 65 + 8 + ad 79 */
 }
 
 *,
@@ -1393,43 +1393,64 @@ h3 {
 
 /* ------------------------------------------------------------------ dock */
 
+/* Figma 47004:50266 — the dock is no longer one blurred slab. The player and
+   the tab bar are two 359px pills floating 4px apart, each with its own fill,
+   hairline and blur, over a flat full-bleed ad band pinned to the bottom. They
+   are separate surfaces now, so blurring independently is the intent. */
 .dock {
   position: absolute;
   inset: auto 0 0;
   z-index: 10;
   display: flex;
   flex-direction: column;
+  align-items: center;
   height: var(--dock-h);
   pointer-events: none;
-  /* One blur for the whole stack (ad + player + tab bar). Giving each strip
-     its own backdrop-filter made them blur separately while scrolling. */
-  background: rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: blur(40px);
-  backdrop-filter: blur(40px);
 }
 
 .dock > * {
   pointer-events: auto;
 }
 
+/* Shared pill shell. Figma stacks two fills over the blur: rgba(0,0,0,0.5)
+   then a #0d0d0d tint. Figma currently has that tint at 20%; we run it at 30%
+   deliberately, so don't "correct" it back to match the file. */
+.player,
+.tabbar {
+  flex: none;
+  width: 359px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 100px;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(13, 13, 13, 0.3), rgba(13, 13, 13, 0.3)),
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+}
+
+/* Figma 47004:50288 — 65px pill holding five 60x54 tabs, 7px apart, 3px down. */
 .tabbar {
   position: relative;
   display: flex;
-  flex: none;
-  height: 79px;
-  box-shadow: inset 0 1px 0 var(--line);
-  padding-top: 4px; /* Figma: tabs start 4px (5.06%) below the top edge */
+  justify-content: center;
+  align-items: flex-start;
+  gap: 7px;
+  height: 65px;
+  margin-top: 4px;
+  padding-top: 3px;
 }
 
 .tab {
   position: relative;
-  flex: 1;
+  flex: none;
+  width: 60px;
   height: 54px;
   color: var(--nav-label);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.25px;
 }
 
 .tab[aria-current="page"] {
@@ -1451,37 +1472,37 @@ h3 {
   white-space: nowrap;
 }
 
-/* Figma label boxes for these two are 0.5px off the tab centre. */
+/* Figma label boxes for these three sit 0.5px off the tab centre. */
+.tab--discover .tab__label,
 .tab--charts .tab__label {
-  left: 1px;
+  transform: translateX(0.5px);
 }
 
-.tab--library .tab__label {
-  right: 1px;
+.tab--feed .tab__label {
+  transform: translateX(-0.5px);
 }
 
 .tab--discover .tab__icon {
   top: 10px;
-  margin-left: -0.5px;
 }
 
 .tab--charts .tab__icon {
   top: 13px;
-  margin-left: 0.5px;
 }
 
 .tab--search .tab__icon {
   top: 11.4px;
+  margin-left: 0.5px;
 }
 
 .tab--feed .tab__icon {
   top: 11px;
-  margin-left: -0.5px;
+  margin-left: -1px;
 }
 
 .tab__dot {
   position: absolute;
-  left: 46px;
+  left: 38px;
   top: 7px;
   width: 8px;
   height: 8px;
@@ -1491,7 +1512,7 @@ h3 {
 
 .tab__avatar {
   position: absolute;
-  left: 26px;
+  left: 19px;
   top: 8px;
   width: 24px;
   height: 24px;
@@ -1501,27 +1522,18 @@ h3 {
 
 .tab__ring {
   position: absolute;
-  left: 25.25px;
+  left: 18.25px;
   top: 7.25px;
-}
-
-.home-indicator {
-  position: absolute;
-  left: calc(50% - 0.5px);
-  bottom: 8px;
-  width: 134px;
-  height: 5px;
-  border-radius: 100px;
-  background: #fff;
-  transform: translateX(-50%);
 }
 
 /* ------------------------------------------------------------------ marquee */
 
-/* Figma 46244:8860 — three 120×160 promo cards, 12px apart, 8px under the
-   title bar. The third card bleeds off the edge so the row reads as scrollable. */
+/* Figma 46244:8860 — four 135×180 decks, 12px apart, bottom-aligned, 8px under
+   the title bar. The last one bleeds off the edge so the row reads as
+   scrollable. */
 .marquee {
   gap: 12px;
+  align-items: flex-end;
   margin-top: 4px;
   margin-bottom: 32px;
 }
@@ -1529,10 +1541,11 @@ h3 {
 .marquee__card {
   position: relative;
   flex: none;
-  width: 120px;
-  height: 160px;
+  width: 135px;
+  height: 180px;
   overflow: hidden;
-  border-radius: 8px;
+  border: 1.125px solid rgba(255, 255, 255, 0.05);
+  border-radius: 9px;
 }
 
 .marquee__card img,
@@ -1544,7 +1557,9 @@ h3 {
   object-fit: cover;
 }
 
-.marquee__card::after {
+/* Only the captioned deck gets the scrim; the rest carry their copy inside the
+   artwork, so darkening them would just mute the image. */
+.marquee__card--captioned::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1554,13 +1569,13 @@ h3 {
 .marquee__text {
   position: absolute;
   z-index: 1;
-  left: 8px;
-  top: 110px;
-  width: 104px;
-  font-size: 12px;
+  left: 6.88px;
+  top: 138.88px;
+  width: 119px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.5px;
   color: #fff;
   word-break: break-word;
 }
@@ -1576,11 +1591,15 @@ h3 {
 
 /* ------------------------------------------------------- ad + mini player */
 
-/* Figma 46230:10155 — 66px strip holding a centred 320×50 banner. */
+/* Figma 47004:50340 — full-bleed 79px band pinned to the bottom edge, under
+   the two pills. Flat fill, no blur; the pills above keep theirs. */
 .ad {
   flex: none;
-  height: 66px;
+  width: 100%;
+  height: 79px;
+  margin-top: 8px;
   padding-top: 8px;
+  background: #0d0d0d;
 }
 
 .ad__banner {
@@ -1601,12 +1620,11 @@ h3 {
   object-fit: cover;
 }
 
-/* Figma 46230:10154 — 54px bar: 1px track with a 105px orange progress. */
+/* Figma 47004:50267 — 54px pill. The old 1px progress track is gone in the
+   redesign; everything inside is measured from the pill, not the screen. */
 .player {
   position: relative;
-  flex: none;
   height: 54px;
-  box-shadow: inset 0 1px 0 var(--line);
   color: #fff;
 }
 
@@ -1614,13 +1632,8 @@ h3 {
   position: absolute;
 }
 
-.player__progress {
-  left: 0;
-  top: 0;
-}
-
 .player__art {
-  left: 8px;
+  left: 16px;
   top: 10px;
   width: 36px;
   height: 36px;
@@ -1637,7 +1650,7 @@ h3 {
 
 .player__title,
 .player__sub {
-  left: 52px;
+  left: 60px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1654,8 +1667,8 @@ h3 {
 }
 
 .player__sub {
-  top: 28px;
-  width: 215px;
+  top: 27px;
+  width: 203px;
   font-size: 13px;
   font-weight: 400;
   line-height: 15px;
@@ -1668,13 +1681,13 @@ h3 {
 }
 
 .player__pause {
-  left: 306px;
+  left: 282px;
   top: 10px;
   width: 34px;
   height: 34px;
 }
 
 .player__more {
-  left: 355px;
+  left: 335px;
   top: 20px;
 }
