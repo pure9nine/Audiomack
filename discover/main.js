@@ -91,7 +91,12 @@
         p.querySelectorAll("video").forEach((v) => {
           if (on) {
             v.currentTime = 0;
-            v.play().catch(() => {});
+            v.muted = false; // sound on: playback starts from a tap
+            v.play().catch(() => {
+              // Autoplay with sound was refused; fall back to silent playback.
+              v.muted = true;
+              v.play().catch(() => {});
+            });
           } else {
             v.pause();
           }
@@ -109,9 +114,15 @@
     let holdTimer;
 
     const cube = story.querySelector(".sv__cube");
+    const masa = story.querySelector(".sv__audio");
+    const stopMasa = () => {
+      masa.pause();
+      masa.currentTime = 0;
+    };
     const leaveNext = (instant) => {
       clearTimeout(cubeTimer);
       clearTimeout(holdTimer);
+      stopMasa();
       if (instant) cube.style.transition = "none";
       story.classList.remove("is-next", "is-timing");
       if (instant) {
@@ -126,6 +137,8 @@
       nextFace.setAttribute("aria-hidden", "false");
       cubeTimer = setTimeout(() => {
         story.classList.add("is-timing");
+        masa.currentTime = 0;
+        masa.play().catch(() => {});
         holdTimer = setTimeout(() => close(), HOLD_MS);
       }, CUBE_MS);
     };
