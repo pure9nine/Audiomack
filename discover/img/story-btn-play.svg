@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="btn">
+<rect id="Rectangle 1245" width="64" height="64" rx="32" fill="url(#paint0_linear_0_64)"/>
+<path id="Fill 5" d="M42.4819 31.1455L27.9291 22.3043C26.8683 21.6226 26 22.1255 26 23.4209V40.5808C26 41.8746 26.8683 42.3775 27.9291 41.6954L42.4819 32.8563C42.4819 32.8563 43 32.4996 43 32C43 31.5021 42.4819 31.1455 42.4819 31.1455Z" fill-rule="evenodd" clip-rule="evenodd" fill="#0D0D0D"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_64" x1="64" y1="32" x2="0" y2="32" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ED7308"/>
+<stop offset="1" stop-color="#F9A503"/>
+</linearGradient>
+</defs>
+</svg>

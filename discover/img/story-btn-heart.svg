@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="btn">
+<rect id="Rectangle 1245" width="64" height="64" rx="32" fill="#222222"/>
+<mask id="stroke0_0_57" fill="white">
+<path d="M32 42L30.405 40.5613C24.74 35.4714 21 32.1144 21 27.9946C21 24.6376 23.662 22 27.05 22C28.964 22 30.801 22.8828 32 24.2779C33.199 22.8828 35.036 22 36.95 22C40.338 22 43 24.6376 43 27.9946C43 32.1144 39.26 35.4714 33.595 40.5722L32 42Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</mask>
+<path id="Path" d="M32 42L30.405 40.5613C24.74 35.4714 21 32.1144 21 27.9946C21 24.6376 23.662 22 27.05 22C28.964 22 30.801 22.8828 32 24.2779C33.199 22.8828 35.036 22 36.95 22C40.338 22 43 24.6376 43 27.9946C43 32.1144 39.26 35.4714 33.595 40.5722L32 42Z" stroke-width="4.5" stroke="white" mask="url(#stroke0_0_57)"/>
+</g>
+</svg>

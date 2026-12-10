@@ -75,4 +75,131 @@
     });
   });
 
+  // Stories — tap the first deck to open. Tap the right of the screen for the
+  // next page and the left for the previous one; the timeline follows along.
+  const story = document.getElementById("story");
+  if (story) {
+    const pages = [...story.querySelectorAll(".sv__face--main .sv__page")];
+    const bars = [...story.querySelectorAll(".sv__face--main .sv__bars span")];
+    let current = 0;
+
+    const show = (i) => {
+      current = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach((p, n) => {
+        const on = n === current;
+        p.classList.toggle("is-active", on);
+        p.querySelectorAll("video").forEach((v) => {
+          if (on) {
+            v.currentTime = 0;
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      });
+      bars.forEach((b, n) => b.classList.toggle("is-done", n <= current));
+    };
+
+    // After the Recap, the story cube-turns to the next artist and holds for
+    // 10 seconds while its timeline bar fills; then the story closes.
+    const nextFace = story.querySelector(".sv__face--next");
+    const HOLD_MS = 10000;
+    const CUBE_MS = 400;
+    let cubeTimer;
+    let holdTimer;
+
+    const cube = story.querySelector(".sv__cube");
+    const leaveNext = (instant) => {
+      clearTimeout(cubeTimer);
+      clearTimeout(holdTimer);
+      if (instant) cube.style.transition = "none";
+      story.classList.remove("is-next", "is-timing");
+      if (instant) {
+        void cube.offsetWidth; // commit the reset before transitions come back
+        cube.style.transition = "";
+      }
+      nextFace.setAttribute("aria-hidden", "true");
+    };
+
+    const enterNext = () => {
+      story.classList.add("is-next");
+      nextFace.setAttribute("aria-hidden", "false");
+      cubeTimer = setTimeout(() => {
+        story.classList.add("is-timing");
+        holdTimer = setTimeout(() => close(), HOLD_MS);
+      }, CUBE_MS);
+    };
+
+    let openingTimer;
+    const open = () => {
+      show(0);
+      // Fade the overlay in first, then the content under the bars.
+      story.classList.add("is-opening");
+      clearTimeout(openingTimer);
+      openingTimer = setTimeout(() => story.classList.remove("is-opening"), 1000);
+      story.classList.add("is-open");
+      story.setAttribute("aria-hidden", "false");
+    };
+
+    const close = () => {
+      leaveNext(true);
+      story.classList.remove("is-open", "is-opening");
+      story.setAttribute("aria-hidden", "true");
+      pages.forEach((p) => p.querySelectorAll("video").forEach((v) => v.pause()));
+    };
+
+    document.querySelectorAll("[data-story-open]").forEach((el) =>
+      el.addEventListener("click", (event) => {
+        event.preventDefault();
+        open();
+      })
+    );
+
+    story.addEventListener("click", (event) => {
+      if (event.target.closest(".sv__close")) return close();
+      if (event.target.closest("button, a")) {
+        const follow = event.target.closest(".sv__follow");
+        if (follow) {
+          const on = follow.getAttribute("aria-pressed") !== "true";
+          follow.setAttribute("aria-pressed", String(on));
+          follow.textContent = on ? "Following" : "Follow";
+        }
+        event.preventDefault();
+        return;
+      }
+      // Tapping a timeline bar jumps straight to that screen.
+      const bar = event.target.closest(".sv__face--main .sv__bars span");
+      if (bar) return show(bars.indexOf(bar));
+      if (event.target.closest(".sv__bars")) return;
+
+      const { left, width } = story.getBoundingClientRect();
+      const x = (event.clientX - left) / width;
+      if (story.classList.contains("is-next")) {
+        if (x < 0.3) leaveNext();
+        else close();
+      } else if (x < 0.3) {
+        show(current - 1);
+      } else if (current === pages.length - 1) {
+        enterNext();
+      } else {
+        show(current + 1);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!story.classList.contains("is-open")) return;
+      if (event.key === "Escape") close();
+      const onNext = story.classList.contains("is-next");
+      if (event.key === "ArrowRight") {
+        if (onNext) close();
+        else if (current === pages.length - 1) enterNext();
+        else show(current + 1);
+      }
+      if (event.key === "ArrowLeft") {
+        if (onNext) leaveNext();
+        else show(current - 1);
+      }
+    });
+  }
+
 })();

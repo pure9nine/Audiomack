@@ -44,23 +44,21 @@
           </div>
 
           <!-- ====================================================== marquee -->
-          <!-- Figma 46244:8860 — four 135×180 decks, 12px apart. The promo copy
-               is baked into the artwork now, so only the playlist deck still
-               carries an HTML caption (and the scrim that makes it legible).
-               The last deck bleeds off the edge so the row reads as scrollable. -->
+          <!-- Figma 46244:8860 — four 128×160 decks, 12px apart, with their promo
+               copy baked into the artwork. The last deck bleeds off the edge so
+               the row reads as scrollable. -->
           <section class="marquee hscroll" aria-label="Featured">
-            <a class="marquee__card" href="#">
-              <img src="img/AM-Marquee_ListenNow_3x4.jpg" alt="Listen now" />
-            </a>
-            <a class="marquee__card marquee__card--captioned" href="#">
-              <img src="img/AM-Marquee_Playlist_3x4.jpg" alt="Verified R&amp;B" />
-              <p class="marquee__text">Tems, 4Batz, Jhené Aiko &amp; more sdsd...</p>
+            <a class="marquee__card" href="#" data-story-open>
+              <img src="img/AM-Marquee_YNTH_4x5.jpg" alt="YNTH: you need to hear Fattmack" />
             </a>
             <a class="marquee__card" href="#">
-              <img src="img/AM-Marquee_BestOfWeek_3x4.jpg" alt="Best of the week: hip-hop" />
+              <img src="img/AM-Marquee_ListenNow_4x5.jpg" alt="Listen now" />
             </a>
             <a class="marquee__card" href="#">
-              <img src="img/AM-Marquee_YNTH_3x4.jpg" alt="YNTH: artist you need to hear" />
+              <img src="img/AM-Marquee_Playlist_4x5.jpg" alt="Verified R&amp;B" />
+            </a>
+            <a class="marquee__card" href="#">
+              <img src="img/AM-Marquee_BestOfWeek_4x5.jpg" alt="Best of the week: hip-hop" />
             </a>
           </section>
 
@@ -551,11 +549,15 @@
       </header>
 
       <!-- ============================================================== dock -->
-      <!-- Figma 47004:50266 — redesigned: the player and the tab bar are now two
-           separate floating pills, 4px apart, sitting on a flat full-bleed ad
-           band pinned to the bottom edge. -->
+      <!-- Figma 46230:9886 — one blurred stack, top to bottom: ad (66), mini
+           player (54), tab bar (79). -->
       <div class="dock">
+        <aside class="ad" aria-label="Advertisement">
+          <a class="ad__banner" href="#"><img src="img/ad-banner.jpg" alt="Boss Everyone" /></a>
+        </aside>
+
         <div class="player" role="region" aria-label="Now playing">
+          <img class="player__progress" src="img/player-progress.svg" width="105" height="2" alt="" />
           <div class="player__art"><img src="img/player-art.jpg" alt="" /></div>
           <p class="player__title">Kevin Holliday</p>
           <p class="player__sub"><span class="player__song">Regrets</span> feat. Roach Girl &amp; Eric Solitude</p>
@@ -565,15 +567,15 @@
 
         <nav class="tabbar" aria-label="Primary">
           <a class="tab tab--discover" href="#" aria-current="page">
-            <img class="tab__icon" src="img/nav-discover.svg" width="18" height="20" alt="" />
+            <img class="tab__icon" src="img/nav-discover.svg" width="16" height="21" alt="" />
             <span class="tab__label">Discover</span>
           </a>
           <a class="tab tab--charts" href="#">
-            <img class="tab__icon" src="img/nav-charts.svg" width="26" height="16" alt="" />
+            <img class="tab__icon" src="img/nav-charts.svg" width="24" height="24" alt="" />
             <span class="tab__label">Charts</span>
           </a>
           <a class="tab tab--search" href="#">
-            <img class="tab__icon" src="img/nav-search.svg" width="18.25" height="18.25" alt="" />
+            <img class="tab__icon" src="img/nav-search.svg" width="20" height="20" alt="" />
             <span class="tab__label">Search</span>
           </a>
           <a class="tab tab--feed" href="#">
@@ -586,11 +588,8 @@
             <img class="tab__ring" src="img/avatar-ring.svg" width="25.5" height="25.5" alt="" />
             <span class="tab__label">My Library</span>
           </a>
+          <span class="home-indicator" aria-hidden="true"></span>
         </nav>
-
-        <aside class="ad" aria-label="Advertisement">
-          <a class="ad__banner" href="#"><img src="img/ad-banner.jpg" alt="Boss Everyone" /></a>
-        </aside>
       </div>
 
       <!-- ============================================================ loader -->
@@ -606,6 +605,199 @@
           <circle cx="12" cy="12" r="11" />
         </svg>
       </div>
+      <!-- ============================================================== story -->
+      <!-- Figma 47368:32302 and siblings — tap the first deck to open. Tap the right
+           of the screen for the next page, the left for the previous one. -->
+      <div class="sv" id="story" role="dialog" aria-modal="true" aria-label="Artist story" aria-hidden="true">
+        <div class="sv__cube">
+        <div class="sv__face sv__face--main">
+        <div class="top-blur" aria-hidden="true">
+          <div class="top-blur__mesh"><img src="img/top-gradient-mesh.png" alt="" /></div>
+        </div>
+        <div class="top-blur sv__blur-bottom" aria-hidden="true">
+          <div class="top-blur__mesh"><img src="img/top-gradient-mesh.png" alt="" /></div>
+        </div>
+
+        <div class="sv__bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <section class="sv__page" data-page="0">
+          <div class="sv__author">
+            <div class="sv__who">
+              <span class="sv__avatar sv__avatar--fattmack"><img src="img/story-avatar-fattmack.png" alt="" /></span>
+              <div class="sv__name"><p>FattMack</p><p>@fattmack</p></div>
+            </div>
+            <button class="sv__follow" type="button" aria-pressed="false">Follow</button>
+            <button class="sv__close" type="button" aria-label="Close"><img src="img/story-close.svg" width="18" height="18" alt="" /></button>
+          </div>
+          <div class="sv__card" style="height:509px">
+            <video class="sv__media" src="video/2.%20LayItDown.mp4" muted loop playsinline preload="metadata"></video>
+            <div class="sv__row">
+              <span class="sv__art"><img src="img/story-song-art.png" alt="" /></span>
+              <div class="sv__text"><p>FattMack feat. Polo G</p><p>Lay It Down</p></div>
+              <img class="sv__kabob" src="img/story-kabob.svg" width="4" height="28" alt="" />
+            </div>
+            <div class="sv__actions">
+              <button type="button" aria-label="Play"><img src="img/story-btn-play.svg" width="64" height="64" alt="" /></button>
+              <button type="button" aria-label="Like"><img src="img/story-btn-heart.svg" width="64" height="64" alt="" /></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="sv__page" data-page="1">
+          <div class="sv__author">
+            <div class="sv__who">
+              <span class="sv__avatar sv__avatar--fattmack"><img src="img/story-avatar-fattmack.png" alt="" /></span>
+              <div class="sv__name"><p>FattMack</p><p>@fattmack</p></div>
+            </div>
+            <button class="sv__follow" type="button" aria-pressed="false">Follow</button>
+            <button class="sv__close" type="button" aria-label="Close"><img src="img/story-close.svg" width="18" height="18" alt="" /></button>
+          </div>
+          <div class="sv__card" style="height:536px">
+            <img class="sv__media" src="img/story-editorial.jpg" alt="" />
+            <div class="sv__article">
+              <p class="sv__kicker">Article</p>
+              <p class="sv__headline">You Need to Hear: FattMack</p>
+              <p class="sv__body">His sound is raw and melodic, blending rap and rock with emotionally charged stories of trau... <b>Read more</b></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sv__page" data-page="2">
+          <div class="sv__author">
+            <div class="sv__who">
+              <span class="sv__avatar sv__avatar--fattmack"><img src="img/story-avatar-fattmack.png" alt="" /></span>
+              <div class="sv__name"><p>FattMack</p><p>@fattmack</p></div>
+            </div>
+            <button class="sv__follow" type="button" aria-pressed="false">Follow</button>
+            <button class="sv__close" type="button" aria-label="Close"><img src="img/story-close.svg" width="18" height="18" alt="" /></button>
+          </div>
+          <div class="sv__card sv__card--flush" style="height:429px">
+            <img class="sv__media sv__media--round" src="img/story-collaborators.jpg" alt="Top collaborators: Nick Mira, G Herbo, Polo G, Baby Drill" />
+          </div>
+          <a class="sv__cta" href="#"><img src="img/story-cta.svg" width="247" height="55" alt="" /><span>Cta Button</span></a>
+        </section>
+
+        <section class="sv__page" data-page="3">
+          <div class="sv__author">
+            <div class="sv__who">
+              <span class="sv__avatar sv__avatar--fattmack"><img src="img/story-avatar-fattmack.png" alt="" /></span>
+              <div class="sv__name"><p>FattMack</p><p>@fattmack</p></div>
+            </div>
+            <button class="sv__follow" type="button" aria-pressed="false">Follow</button>
+            <button class="sv__close" type="button" aria-label="Close"><img src="img/story-close.svg" width="18" height="18" alt="" /></button>
+          </div>
+          <div class="sv__card" style="height:509px">
+            <video class="sv__media" src="video/8.%20BLRDDD.mp4" muted loop playsinline preload="metadata"></video>
+            <div class="sv__row">
+              <span class="sv__art"><img src="img/story-song-art.png" alt="" /></span>
+              <div class="sv__text"><p>FattMack feat. Polo G</p><p>Lay It Down</p></div>
+              <img class="sv__kabob" src="img/story-kabob.svg" width="4" height="28" alt="" />
+            </div>
+            <div class="sv__actions">
+              <button type="button" aria-label="Play"><img src="img/story-btn-play.svg" width="64" height="64" alt="" /></button>
+              <button type="button" aria-label="Like"><img src="img/story-btn-heart.svg" width="64" height="64" alt="" /></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="sv__page" data-page="4">
+          <div class="sv__author">
+            <div class="sv__who">
+              <span class="sv__avatar"><img src="img/story-avatar-hiphop.jpg" alt="" /></span>
+              <div class="sv__name"><p>Audiomack Hip-Hop</p><p>@audiomack-hip-hop</p></div>
+            </div>
+            <button class="sv__follow" type="button" aria-pressed="false">Follow</button>
+            <button class="sv__close" type="button" aria-label="Close"><img src="img/story-close.svg" width="18" height="18" alt="" /></button>
+          </div>
+          <div class="sv__card" style="height:433px">
+            <img class="sv__media sv__media--square" src="img/story-southern-heat.jpg" alt="Southern Heat" />
+            <div class="sv__row sv__row--playlist">
+              <div class="sv__text"><p>Southern Heat</p><p>The best southern rap hits right now</p></div>
+            </div>
+            <div class="sv__actions sv__actions--low">
+              <button type="button" aria-label="Play"><img src="img/story-btn-play.svg" width="64" height="64" alt="" /></button>
+              <button type="button" aria-label="Shuffle"><img src="img/story-btn-shuffle.svg" width="64" height="64" alt="" /></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="sv__page recap" data-page="5">
+          <img class="recap__title" src="img/story-recap.svg" width="116" height="19" alt="Recap" />
+          <button class="sv__close recap__close" type="button" aria-label="Close"><img src="img/story-close.svg" width="18" height="18" alt="" /></button>
+
+          <div class="recap__card recap__card--artist" style="top:148px;left:16px">
+            <span class="recap__avatar recap__avatar--fattmack"><img src="img/story-avatar-fattmack.png" alt="" /></span>
+            <div class="recap__text"><p class="recap__title-sm">FattMack</p><p class="recap__meta"><em>32,624</em> Followers</p></div>
+            <button class="sv__follow" type="button" aria-pressed="false">Follow</button>
+          </div>
+
+          <div class="recap__card" style="top:248px;left:40px">
+            <span class="recap__art"><img src="img/story-song-art.png" alt="" /></span>
+            <div class="recap__text recap__text--grow"><p class="recap__title-sm">FattMack feat. Polo G</p><p class="recap__sub">Lay It Down</p></div>
+            <button class="recap__play" type="button" aria-label="Play"><img src="img/story-btn-play-sm.svg" width="49" height="49" alt="" /></button>
+          </div>
+
+          <div class="recap__card" style="top:352px;left:16px">
+            <button class="recap__play" type="button" aria-label="Play"><img src="img/story-btn-play-sm.svg" width="49" height="49" alt="" /></button>
+            <span class="recap__art"><img src="img/story-southern-heat.jpg" alt="" /></span>
+            <div class="recap__text recap__text--grow"><p class="recap__title-sm">Southern Heat</p><p class="recap__sub">The best southern rap hits right now</p></div>
+          </div>
+
+          <div class="recap__card recap__card--article" style="top:455px;left:40px">
+            <button class="recap__play" type="button" aria-label="Play"><img src="img/story-btn-play-sm.svg" width="49" height="49" alt="" /></button>
+            <div class="recap__text recap__text--grow"><p class="recap__headline">You Need to Hear: FattMack</p><p class="recap__body">Audiomack's global rising artist spotlight program.</p></div>
+          </div>
+
+          <div class="recap__card recap__card--artist" style="top:563px;left:16px">
+            <span class="recap__avatar"><img src="img/story-avatar-hiphop.jpg" alt="" /></span>
+            <div class="recap__text"><p class="recap__title-sm">Audiomack Hip-Hop</p><p class="recap__meta"><em>1,732,112</em> Followers</p></div>
+            <button class="sv__follow" type="button" aria-pressed="false">Follow</button>
+          </div>
+        </section>
+
+        <span class="sv__indicator" aria-hidden="true"></span>
+        </div>
+
+        <div class="sv__face sv__face--next" aria-hidden="true">
+          <div class="top-blur" aria-hidden="true">
+            <div class="top-blur__mesh"><img src="img/top-gradient-mesh.png" alt="" /></div>
+          </div>
+          <div class="top-blur sv__blur-bottom" aria-hidden="true">
+            <div class="top-blur__mesh"><img src="img/top-gradient-mesh.png" alt="" /></div>
+          </div>
+
+          <div class="sv__bars sv__bars--timer" aria-hidden="true"><span></span></div>
+
+          <section class="sv__page is-active">
+            <div class="sv__author">
+              <div class="sv__who">
+                <span class="sv__avatar sv__avatar--fattmack"><img src="img/story-avatar-fattmack.png" alt="" /></span>
+                <div class="sv__name"><p>YoungBoy Never Broke Again</p><p>@youngboy-never-broke-again</p></div>
+              </div>
+              <button class="sv__follow" type="button" aria-pressed="false">Follow</button>
+              <button class="sv__close" type="button" aria-label="Close"><img src="img/story-close.svg" width="18" height="18" alt="" /></button>
+            </div>
+            <div class="sv__card" style="height:509px">
+              <img class="sv__media" src="img/story-youngboy.jpg" alt="" />
+              <div class="sv__row">
+                <span class="sv__art"><img src="img/story-youngboy.jpg" alt="" /></span>
+                <div class="sv__text"><p>YoungBoy Never Broke Again</p><p>MASA</p></div>
+                <img class="sv__kabob" src="img/story-kabob.svg" width="4" height="28" alt="" />
+              </div>
+              <div class="sv__actions">
+                <button type="button" aria-label="Play"><img src="img/story-btn-play.svg" width="64" height="64" alt="" /></button>
+                <button type="button" aria-label="Like"><img src="img/story-btn-heart.svg" width="64" height="64" alt="" /></button>
+              </div>
+            </div>
+          </section>
+
+          <span class="sv__indicator" aria-hidden="true"></span>
+        </div>
+        </div>
+      </div>
+
     </div>
 
     <script src="main.js" defer></script>
