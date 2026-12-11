@@ -1548,6 +1548,8 @@ h3 {
   overflow: hidden;
   border: 1.125px solid rgba(255, 255, 255, 0.05);
   border-radius: 9px;
+  /* Empty decks for now: white at 10% until the artwork lands. */
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .marquee__card img,
@@ -2018,7 +2020,26 @@ h3 {
 }
 
 .sv__actions--low {
-  top: 408px;
+  left: 262px;
+  top: 311px;
+}
+
+/* Song cards: 541 tall, the buttons ride the bottom edge of the media and the
+   track row sits below them (Figma 47368:32302, 47377:67560). */
+.sv__card--tall .sv__row {
+  top: 444px;
+}
+
+.sv__card--tall .sv__text {
+  padding-top: 8px;
+}
+
+.sv__card--next .sv__text {
+  padding-top: 12px;
+}
+
+.sv__card--tall .sv__actions {
+  top: 396px;
 }
 
 .sv__actions button {
