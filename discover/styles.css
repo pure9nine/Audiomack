@@ -46,12 +46,15 @@
   box-sizing: border-box;
 }
 
-html,
-body {
+html {
   height: 100%;
 }
 
+/* min-height, not height: when the 812px screen is taller than the window, the
+   body grows past the viewport and the page scrolls, instead of the screen
+   being squeezed down to fit. */
 body {
+  min-height: 100%;
   margin: 0;
   display: grid;
   place-items: center;
@@ -101,8 +104,10 @@ h3 {
 .screen {
   position: relative;
   width: min(var(--screen-w), 100vw);
-  height: min(var(--screen-h), 100vh);
-  height: min(var(--screen-h), 100dvh);
+  /* Always a true 812px, never clamped to the window — a short window scrolls
+     rather than shrinking the design. Everything inside (the dock, the story
+     overlay and its pages) is inset from this, so it all follows. */
+  height: var(--screen-h);
   overflow: hidden;
   background: var(--bg);
   isolation: isolate;
@@ -260,7 +265,10 @@ h3 {
   inset: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  /* auto, not contain: the screen is a true 812px, so on a short window the
+     page itself scrolls. Chaining lets the wheel carry on to the page once the
+     feed bottoms out, instead of dead-ending over the phone. */
+  overscroll-behavior: auto;
   scrollbar-width: none;
 }
 
@@ -1696,7 +1704,7 @@ h3 {
 .sv.is-open {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
 }
 
 /* On open: the overlay fades in, then the page content follows. */
@@ -1732,6 +1740,8 @@ h3 {
   padding: 8px 16px;
 }
 
+/* position: relative anchors both pseudo-elements — ::after is the lit fill
+   (and the 10s timer fill on the next face), ::before the tap target. */
 .sv__bars span {
   position: relative;
   flex: 1;
@@ -1753,51 +1763,6 @@ h3 {
 
 .sv__bars span.is-done::after {
   opacity: 1;
-}
-
-.sv__page {
-  visibility: hidden;
-}
-
-.sv.is-open {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.2s ease;
-}
-
-.sv .top-blur {
-  z-index: 0;
-}
-
-.sv__blur-bottom {
-  top: auto;
-  bottom: 0;
-  transform: scaleY(-1);
-}
-
-/* Timeline: six 2px segments, 4px apart, 64px down. Segments up to the current
-   page are lit. */
-.sv__bars {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  top: 64px;
-  width: 100%;
-  display: flex;
-  gap: 4px;
-  padding: 8px 16px;
-}
-
-.sv__bars span {
-  flex: 1;
-  height: 2px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.2);
-  transition: background-color 0.25s ease;
-}
-
-.sv__bars span.is-done {
-  background: rgba(255, 255, 255, 0.8);
 }
 
 .sv__page {

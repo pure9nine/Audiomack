@@ -22,36 +22,6 @@
     });
   });
 
-  // Marquee clips loop silently; hold them still for reduced-motion users.
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion) {
-    document.querySelectorAll(".marquee video").forEach((v) => {
-      v.removeAttribute("autoplay");
-      v.pause();
-    });
-  }
-
-  // Clips with data-start-delay (ms) wait that long after the loader has faded
-  // out, i.e. once the marquee is actually on screen, before they start.
-  const delayed = [...document.querySelectorAll(".marquee video[data-start-delay]")];
-  if (delayed.length && !reduceMotion) {
-    const loader = document.querySelector(".loader");
-    let started = false;
-    const startDelayed = () => {
-      if (started) return;
-      started = true;
-      delayed.forEach((v) => setTimeout(() => v.play().catch(() => {}), Number(v.dataset.startDelay) || 0));
-    };
-    if (loader) {
-      loader.addEventListener("animationend", (e) => {
-        if (e.target === loader && e.animationName === "loader-out") startDelayed();
-      });
-      setTimeout(startDelayed, 6000); // safety net if the event never fires
-    } else {
-      startDelayed();
-    }
-  }
-
   // Follow buttons.
   document.querySelectorAll(".follow").forEach((btn) => {
     btn.addEventListener("click", () => {
