@@ -1,0 +1,29 @@
+You're in, {Name Title}. Now press play.
+
+Your email is verified and your account is ready to go. Millions of songs, albums, and playlists are waiting for you.
+
+CTA Button: {CTA URL 1}
+
+----------------------------------------
+
+Discover new music title
+
+Rayvanny - Sensema
+Play: {Track URL 1}
+
+Rayvanny - Sensema
+Play: {Track URL 2}
+
+Rayvanny - Sensema
+Play: {Track URL 3}
+
+CTA Button: {CTA URL 2}
+
+----------------------------------------
+
+Download on the App Store: {App Store URL}
+Get it on Google Play: {Google Play URL}
+
+If you do not wish to receive further communications like this, please unsubscribe: {Unsubscribe URL}
+
+Copyright 2026 Audiomack Inc.

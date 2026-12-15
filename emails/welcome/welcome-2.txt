@@ -1,0 +1,33 @@
+Good start, {Name Title}. Let's make it yours.
+
+You've already pressed play. Two quick things make Audiomack feel like home:
+
+Follow artists
+Get alerted the second they drop, plus exclusive messages straight from them.
+
+Save for offline
+Download songs and playlists free in the app. Start with Best of the Week.
+
+Follow Your Favorites: {CTA URL}
+
+----------------------------------------
+
+Loren ipsum title
+
+Seyi Vibes - 827,838 Followers
+Follow: {Follow URL 1}
+
+Seyi Vibes - 827,838 Followers
+Follow: {Follow URL 2}
+
+Seyi Vibes - 827,838 Followers
+Follow: {Follow URL 3}
+
+----------------------------------------
+
+Download on the App Store: {App Store URL}
+Get it on Google Play: {Google Play URL}
+
+If you do not wish to receive further communications like this, please unsubscribe: {Unsubscribe URL}
+
+Copyright 2026 Audiomack Inc.
