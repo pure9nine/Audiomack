@@ -53,7 +53,17 @@
     const bars = [...story.querySelectorAll(".sv__face--main .sv__bars span")];
     let current = 0;
 
+    // Tap the middle of a video (or the last screen) to pause / resume it.
+    let paused = false;
+    let holdStart = 0;
+    let holdLeft = 0;
+    const resetPause = () => {
+      paused = false;
+      story.classList.remove("is-paused");
+    };
+
     const show = (i) => {
+      resetPause();
       current = Math.max(0, Math.min(pages.length - 1, i));
       pages.forEach((p, n) => {
         const on = n === current;
@@ -90,6 +100,7 @@
       masa.currentTime = 0;
     };
     const leaveNext = (instant) => {
+      resetPause();
       clearTimeout(cubeTimer);
       clearTimeout(holdTimer);
       stopMasa();
@@ -102,16 +113,50 @@
       nextFace.setAttribute("aria-hidden", "true");
     };
 
+    const startHold = (ms) => {
+      holdStart = Date.now();
+      holdLeft = ms;
+      holdTimer = setTimeout(() => close(), ms);
+    };
+
     const enterNext = () => {
+      resetPause();
       story.classList.add("is-next");
       nextFace.setAttribute("aria-hidden", "false");
       cubeTimer = setTimeout(() => {
         story.classList.add("is-timing");
         masa.currentTime = 0;
         masa.play().catch(() => {});
-        holdTimer = setTimeout(() => close(), HOLD_MS);
+        startHold(HOLD_MS);
       }, CUBE_MS);
     };
+
+    const setPaused = (on) => {
+      const onNext = story.classList.contains("is-next");
+      const video = onNext ? null : pages[current].querySelector("video");
+      paused = on;
+      story.classList.toggle("is-paused", on);
+      if (on) {
+        if (video) video.pause();
+        masa.pause();
+        if (onNext) {
+          clearTimeout(holdTimer);
+          holdLeft -= Date.now() - holdStart;
+        }
+      } else {
+        if (video) video.play().catch(() => {});
+        if (onNext) {
+          masa.play().catch(() => {});
+          startHold(holdLeft);
+        }
+      }
+    };
+
+    // Middle taps pause only where there is something playing.
+    const canPause = () =>
+      story.classList.contains("is-next")
+        ? story.classList.contains("is-timing")
+        : !!pages[current].querySelector("video");
 
     let openingTimer;
     const open = () => {
@@ -156,7 +201,12 @@
       if (event.target.closest(".sv__bars")) return;
 
       const { left, width } = story.getBoundingClientRect();
+      const { top } = story.getBoundingClientRect();
       const x = (event.clientX - left) / width;
+      const y = event.clientY - top;
+      if (x >= 0.3 && x < 0.7 && y > 140 && y < 650 && canPause()) {
+        return setPaused(!paused);
+      }
       if (story.classList.contains("is-next")) {
         if (x < 0.3) leaveNext();
         else close();
