@@ -476,6 +476,10 @@ a {
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.85);
 }
 
+.hero__lede-break {
+  display: none;
+}
+
 .hero__lede strong {
   color: var(--text);
   font-weight: 700;
@@ -1222,6 +1226,26 @@ a {
 .quote.is-primed.is-in .quote__text,
 .quote.is-primed.is-in .quote__by {
   opacity: 1;
+}
+
+/* ---- playlists reveal -----------------------------------------------------
+   The "Breaks New Artists Early" heading and its rail fade up once the section
+   is scrolled to, rail a beat behind. Same .is-primed contract as the quote. */
+.section--playlists.is-primed .section__head,
+.section--playlists.is-primed .rail {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.section--playlists.is-primed .rail {
+  transition-delay: 0.15s;
+}
+
+.section--playlists.is-primed.is-in .section__head,
+.section--playlists.is-primed.is-in .rail {
+  opacity: 1;
+  transform: none;
 }
 
 /* -------------------------------------------------- wordmark and footer */
@@ -2240,6 +2264,11 @@ a {
     display: none;
   }
 
+  /* mobile-only break: "…share your / sound with the world." */
+  .hero__lede br.hero__lede-break {
+    display: inline;
+  }
+
   .hero__actions {
     margin-top: 16px;
   }
@@ -2328,10 +2357,9 @@ a {
     font-size: 16px;
   }
 
-  /* narrow enough to break every label onto two lines, as drawn */
+  /* the <br> in each label sets its two lines */
   .stat__label {
-    max-width: 80px;
-    font-size: 16px;
+    font-size: 13px;
     line-height: 1.3;
   }
 

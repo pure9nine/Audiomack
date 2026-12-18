@@ -157,6 +157,9 @@
   if (!("IntersectionObserver" in window)) return;
 
   var targets = [
+    // on a phone its heading already peeks in under the stats at load; a third
+    // on screen keeps it hidden until the page is actually scrolled to it
+    { selector: ".section--playlists", threshold: 0.35, once: true },
     // the quote runs to ~62% of its section's height, so anything lower leaves
     // it hugging the bottom edge and the fade plays half unseen
     { selector: ".quote", threshold: 0.65, once: true },
