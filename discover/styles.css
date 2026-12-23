@@ -336,7 +336,7 @@ h3 {
 
 .content {
   position: relative;
-  padding: 106px var(--gutter) calc(var(--dock-h) + 15px);
+  padding: 106px var(--gutter) calc(var(--dock-h) + 8px);
 }
 
 /* Big wordmark at the end of the feed (Figma 44820:19718) — scrolls in, sits
@@ -346,7 +346,8 @@ h3 {
   position: relative;
   width: 359px;
   height: 127px;
-  margin-top: var(--section-gap);
+  /* Figma sets the wordmark well below the last row, not on the section gap. */
+  margin-top: 106.5px;
 }
 
 .wordmark > img {
@@ -446,7 +447,7 @@ h3 {
 .titlebar {
   position: absolute;
   left: 8px;
-  top: 56px;
+  top: 64px;
   width: 359px;
   height: 42px;
 }
@@ -463,6 +464,7 @@ h3 {
 .pill-link {
   display: inline-flex;
   align-items: flex-start;
+  gap: 3px;
   padding: 6px 8px 8px;
   border-radius: 4px;
   background: var(--surface);
@@ -644,7 +646,7 @@ h3 {
   display: flex;
   align-items: center;
   width: 360px;
-  height: 22px;
+  height: 19px;
   margin-bottom: 16px;
 }
 
@@ -657,7 +659,7 @@ h3 {
 }
 
 .module-head__title {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.5px;
@@ -666,8 +668,8 @@ h3 {
 
 .module-head .pill-link {
   position: absolute;
-  left: 149px;
-  top: -1px;
+  left: 127px;
+  top: -3.5px;
 }
 
 .module-head__more {
@@ -681,8 +683,21 @@ h3 {
   transform: translateY(-50%);
 }
 
+/* Optical 1px: Chrome sets this text a pixel higher than Figma does. */
+.module-head:not(.module-head--tall) .module-head__title,
+.foryou__title,
+.titlebar .pill-link {
+  translate: 0 1px;
+}
+
+/* The PRO header is 24 tall, but its title and chevron sit on a 19px line. */
+.module-head--tall .module-head__title {
+  align-self: flex-start;
+  margin-top: 0.5px;
+}
+
 .module-head--tall .module-head__more {
-  top: 50%;
+  top: 9.5px;
 }
 
 
@@ -782,6 +797,7 @@ h3 {
 }
 
 .foryou__head {
+  height: 19px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -790,7 +806,7 @@ h3 {
 
 .foryou__title {
   flex: 1;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.5px;
@@ -949,7 +965,7 @@ h3 {
 .tile__title {
   position: absolute;
   left: 0;
-  top: 176px;
+  top: 177px;
   width: 160px;
   font-size: 14px;
   font-weight: 700;
@@ -970,7 +986,7 @@ h3 {
 .tile__desc {
   position: absolute;
   left: 0;
-  top: 195px;
+  top: 196px;
   width: 160px;
   color: var(--muted);
   font-size: 13px;
@@ -1206,14 +1222,13 @@ h3 {
 
 .follow {
   height: 30px;
-  padding: 6.5px 16px 8px;
+  padding: 5.5px 16px 9px;
   border: 2px solid var(--brand);
   border-radius: 70px;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.5px;
-  text-transform: uppercase;
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -1590,10 +1605,10 @@ h3 {
 
 .ad__banner img {
   position: absolute;
-  left: 0.86px;
-  top: -50.76px;
-  width: 319.14px;
-  height: 145.46px;
+  left: -26px;
+  top: -75px;
+  width: 374px;
+  height: 192px;
   object-fit: cover;
 }
 

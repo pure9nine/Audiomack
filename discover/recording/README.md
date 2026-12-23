@@ -1,7 +1,7 @@
 # Recording a prototype walkthrough video
 
 Turns a local HTML prototype into a sharp, portfolio-ready phone video (750×1624 = 375×812 @2x, MP4).
-This is how `audiomack-discover-flow.mp4` was made (~15 s: loader → Discover → tap first deck → story carousel → cube-turn to next artist).
+This is how `audiomack-discover-flow.mp4` was made (~15 s: loader → Discover → tap first deck → 6 story pages ending on the recap → cube-turn to the next artist).
 
 ## What you need
 - macOS with Google Chrome installed (Playwright drives the real Chrome)
@@ -41,9 +41,14 @@ cp /Users/purenine/Developer/Audiomack/discover/recording/record.js .
 - **Don't use `deviceScaleFactor: 2` with the CDP screencast.** The screencast only returns 1x frames, so upscaling them looks soft and blocky.
 - **What works:** a 750×1624 viewport at `deviceScaleFactor: 1`, plus `document.documentElement.style.zoom = 2` so the layout renders natively at 2x. Frames are captured as JPEG quality 100.
 - The screencast is **variable frame rate** (it only emits when something changes), so `list.txt` stores real durations between frames and ffmpeg resamples to a constant 30 fps.
-- Pacing: ~3 s loader, ~1.5 s on the home screen, ~1.3 s per story page gave ~15 s. Lengthen `wait()`s for more reading time.
+- Pacing: the loader takes 4.7 s (3.5 s hold, 0.5 s clip fade, 0.7 s fade into Discover; see `--loader-*` in `styles.css`). `record.js` waits 3.2 s + 1.5 s = 4.7 s before the first tap, so that tap lands just as Discover finishes fading in. Add to the second wait to rest longer on the home screen, and keep the total at 4.7 s or more. About 1.3 s per story page gave ~15 s.
 - The tap ripple is injected only during recording; it never touches the project files.
-- Story tap zones in this prototype: right side (x ≈ 640) = next, left = previous, middle = pause.
+- Story tap zones in this prototype, in the 2x space:
+  - Right of the left 30% = next (x ≈ 640 is safely there), left 30% = previous.
+  - Middle (30–70% across, between the header and the bottom actions) = pause / resume, only on video pages and the next-artist screen.
+  - The progress bars at the top jump to that page.
+- The story has 6 pages, so the script's 5 taps reach the recap and one more turns to the next artist.
+- Only the first deck thumbnail (`[data-story-open]`) opens a story.
 
 ## Known limits
 - **No audio.** The recorder doesn't capture sound. To add it, mix a track in afterwards with ffmpeg (`-i video.mp4 -i audio.mp3 -c:v copy -shortest`).
