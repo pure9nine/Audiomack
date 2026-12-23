@@ -1913,6 +1913,16 @@ h3 {
   background: rgba(255, 255, 255, 0.05);
 }
 
+/* Card tops differ by screen (Figma): 162 on the story pages, 160 on the
+   editorial, 164 on the last screen. */
+.sv__face--main .sv__card {
+  top: 162px;
+}
+
+.sv__face--main .sv__card--editorial {
+  top: 160px;
+}
+
 .sv__card::after {
   content: "";
   position: absolute;
@@ -1996,19 +2006,6 @@ h3 {
   flex: none;
 }
 
-.sv__row--playlist {
-  top: 358px;
-}
-
-.sv__row--playlist .sv__text {
-  padding-top: 0;
-}
-
-.sv__row--playlist .sv__text p:first-child {
-  font-size: 19px;
-  margin-bottom: 2px;
-}
-
 .sv__actions {
   position: absolute;
   left: 186px;
@@ -2038,6 +2035,20 @@ h3 {
   padding-top: 12px;
 }
 
+/* Southern Heat: 455 tall, artwork row with a two-line description. */
+.sv__card--playlist .sv__row {
+  top: 358px;
+}
+
+.sv__card--playlist .sv__text {
+  padding-top: 8px;
+}
+
+.sv__card--playlist .sv__text p + p {
+  width: 189px;
+  white-space: normal;
+}
+
 .sv__card--tall .sv__actions {
   top: 396px;
 }
@@ -2050,43 +2061,6 @@ h3 {
 
 .sv__actions img {
   display: block;
-}
-
-/* Editorial card text. */
-.sv__article {
-  position: absolute;
-  left: 15px;
-  top: 443px;
-  width: 311px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.sv__kicker {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: #ffa200;
-}
-
-.sv__headline {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1;
-  color: #fff;
-}
-
-.sv__body {
-  font-size: 13px;
-  line-height: 1.4;
-  color: #e1e1e1;
-}
-
-.sv__body b {
-  font-weight: 700;
-  color: #ffa100;
 }
 
 /* Call to action under the collaborators card: 247×55 at 617. */
@@ -2396,4 +2370,8 @@ h3 {
 
 .sv.is-paused .sv__bars--timer span::after {
   animation-play-state: paused;
+}
+
+.sv__face--main .sv__pi {
+  top: 336px;
 }
